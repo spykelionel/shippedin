@@ -113,3 +113,56 @@ def test_scan_reports_unsupported_instead_of_raising(data):
 def test_oversized_image_is_refused(monkeypatch):
     monkeypatch.setattr(scanner, "MAX_IMAGE", 10)
     assert scanner.scan(b"x" * 11)["status"] == "unsupported"
+
+
+# Detectors added in 0.3.0. Each body is the byte form seen in the OpenWrt tuning packages
+# (22.03.7 aarch64 and 18.06.9 mips), never in a test image.
+@pytest.mark.parametrize("path,body,component,version", [
+    ("/usr/lib/libcurl.so.4.8.0", b"0123456789abcdef\0libcurl/8.6.0\0aarch64", "curl", "8.6.0"),
+    ("/usr/lib/libexpat.so.1.8.10", b"breached\0expat_2.5.0\0sizeof(XML_Char)", "expat", "2.5.0"),
+    ("/usr/lib/libncursesw.so.6.3", b"failed)\0\\%03lo\0ncurses 6.3.20211021\0", "ncurses", "6.3"),
+    ("/usr/sbin/lighttpd", b"server started (lighttpd/1.4.76)\0", "lighttpd", "1.4.76"),
+    ("/usr/sbin/nginx", b"Server: nginx/1.21.3 (x86_64-pc-linux-gnu)\0", "nginx", "1.21.3"),
+    ("/usr/lib/libpcap.so.1.10.1", b"ioctl failed\0libpcap version 1.10.1 (with TPACKET_V3)\0", "libpcap", "1.10.1"),
+    ("/usr/lib/libpcre2-8.so.0.10.2", b"BSR_UNICODE)\x0010.37 2021-05-26\0", "pcre2", "10.37"),
+    ("/usr/sbin/sshd", b"Extra argument %s\0\0OpenSSH_9.8p1\0%s, %s\0", "openssh", "9.8p1"),
+    ("/usr/sbin/charon", b"IKE charon daemon (strongSwan 5.9.5, %s %s, %s)\0", "strongswan", "5.9.5"),
+    ("/usr/lib/libblkid.so.1.1.0", b"type %s\x002.37.4\x0014-Feb-2022\0", "util-linux", "2.37.4"),
+    ("/usr/lib/libjson-c.so.5.2.0", b"'\xbd\x00 0.16\x00\x00\x00\x00%lld", "json-c", "0.16"),
+])
+def test_new_detectors(path, body, component, version):
+    found = scanner.identify({path: ELF + body})
+    assert found[component]["version"] == version
+    assert found[component]["path"] == path
+    assert version in found[component]["evidence"]
+
+
+def test_mbedtls_version_comes_from_its_file_name():
+    found = scanner.identify({"/usr/lib/libmbedtls.so.2.28.9": ELF + b"TLSv1.2\0"})
+    assert found["mbedtls"] == {"version": "2.28.9", "path": "/usr/lib/libmbedtls.so.2.28.9",
+                                "evidence": "file name libmbedtls.so.2.28.9"}
+
+
+def test_mbedtls_interface_number_is_not_a_version():
+    # libmbedtls.so.12 is the library interface number, not the release.
+    assert "mbedtls" not in scanner.identify({"/usr/lib/libmbedtls.so.12": ELF})
+
+
+def test_json_c_symbol_version_tags_are_not_read():
+    # JSONC_0.16 is a symbol version tag, not the release string.
+    assert "json-c" not in scanner.identify({"/usr/lib/libjson-c.so.5": ELF + b"JSONC_0.14\0JSONC_0.16\0"})
+
+
+def test_libmnl_and_libnftnl_are_no_longer_tracked():
+    assert "libmnl" not in scanner.TRACKED and "libnftnl" not in scanner.TRACKED
+    assert len(scanner.TRACKED) == 32
+
+
+def test_evaluate_upstream_versions():
+    import evaluate
+    cases = {"1.36.1-1": "1.36.1", "1.1.1w-1": "1.1.1w", "9.8p1-1": "9.8p1", "2.4.9.git-2021-01-04-3": "2.4.9",
+             "5.15.167+6.1.110-1-1": "5.15.167", "2022.82-6": "2022.82",
+             # A date version keeps only its year, so it never equals a scanner version by accident.
+             "2023-09-08-e5ccbfc6-8": "2023"}
+    for package_version, expected in cases.items():
+        assert evaluate.upstream(package_version) == expected, package_version

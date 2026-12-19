@@ -123,6 +123,14 @@ export async function listComponents(db: Db, releaseId: number): Promise<SavedCo
   return (data ?? []) as SavedComponent[];
 }
 
+// Components of several shipped versions at once, for the side-by-side comparison.
+export async function listComponentsForReleases(db: Db, releaseIds: number[]): Promise<SavedComponent[]> {
+  if (releaseIds.length === 0) return [];
+  const { data, error } = await db.from("components").select("id, release_id, name, version, file_path, evidence").in("release_id", releaseIds);
+  if (error) fail(error, "load the components");
+  return (data ?? []) as SavedComponent[];
+}
+
 // Saves a scan onto a shipped version: the image's name, hash and size, the scanner version, the
 // tracked list (for "Not seen") and the components found. Never the firmware itself.
 export async function saveScan(db: Db, releaseId: number, report: ScanReport, image: ImageFacts): Promise<void> {

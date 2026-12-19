@@ -10,6 +10,7 @@ import {
   deleteRelease,
   getProduct,
   listComponents,
+  listComponentsForReleases,
   listReleases,
   updateProduct,
   updateRelease,
@@ -18,6 +19,7 @@ import {
   type ReleaseInput,
   type SavedComponent,
 } from "@/lib/db/queries";
+import { compareReleases, type Cell, type Comparison } from "@/lib/compare";
 import { formatBytes } from "@/lib/scan/format";
 import { ProductForm } from "../products/products-panel";
 import styles from "../ui.module.css";
@@ -243,6 +245,8 @@ export function ProductPanel() {
         )}
       </section>
 
+      {releases && releases.filter((r) => r.scanned_at).length >= 2 && <Compare releases={releases} />}
+
       <section aria-labelledby="add-version-heading">
         <h2 id="add-version-heading">Add a shipped version</h2>
         <ReleaseForm submitLabel="Add version" onSubmit={(input) => run(() => createRelease(backend(), product.id, input))} />
@@ -392,5 +396,115 @@ function ReleaseForm(props: {
         </p>
       )}
     </form>
+  );
+}
+
+function Compare({ releases }: { releases: Release[] }) {
+  const scanned = releases.filter((r) => r.scanned_at);
+  // Reload when a version is added, removed or scanned again.
+  const key = scanned.map((r) => `${r.id}:${r.scanned_at}`).join(",");
+  const [result, setResult] = useState<{ key: string; comparison: Comparison } | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let live = true;
+    const ids = key.split(",").map((part) => Number(part.split(":")[0]));
+    listComponentsForReleases(backend(), ids).then(
+      (components) => live && setResult({ key, comparison: compareReleases(scanned, components) }),
+      (problem: unknown) => live && setError(message(problem)),
+    );
+    return () => {
+      live = false;
+    };
+    // scanned is derived from releases; key captures every change that matters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+
+  const comparison = result?.comparison;
+  const changed = comparison?.rows.filter((r) => r.differs).length ?? 0;
+
+  return (
+    <section aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Compare shipped versions</h2>
+      {error && (
+        <p role="alert" className={styles.error}>
+          {error}
+        </p>
+      )}
+      {!comparison ? (
+        !error && <p role="status">Loading the comparison...</p>
+      ) : (
+        <>
+          <p>
+            {comparison.columns.length} scanned versions, oldest first. {changed} of {comparison.rows.length} found components{" "}
+            {changed === 1 ? "differs" : "differ"} between versions.
+          </p>
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <caption>Component versions in each shipped version, with the file that proves each one</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Component</th>
+                  {comparison.columns.map((c) => (
+                    <th scope="col" key={c.id}>
+                      {c.version}
+                      {c.released_on && <span className={styles.hint}> ({c.released_on.slice(0, 4)})</span>}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {comparison.rows.map((row) => (
+                  <tr key={row.component}>
+                    <th scope="row">
+                      {row.component}
+                      {row.differs && (
+                        <>
+                          <br />
+                          <strong>
+                            <span aria-hidden="true">▲ </span>Differs
+                          </strong>
+                        </>
+                      )}
+                    </th>
+                    {row.cells.map((cell, i) => (
+                      <td key={comparison.columns[i].id}>
+                        <CompareCell cell={cell} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {comparison.neverSeen.length > 0 && (
+            <p>
+              <span aria-hidden="true">□ </span>Not seen in any of these versions (may still be present): {comparison.neverSeen.join(", ")}.
+            </p>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+function CompareCell({ cell }: { cell: Cell }) {
+  if (cell.kind === "not_seen") {
+    return (
+      <span>
+        <span aria-hidden="true">□ </span>Not seen
+      </span>
+    );
+  }
+  if (cell.kind === "not_tracked") return <span className={styles.hint}>Not checked by that scan</span>;
+  return (
+    <>
+      <span className={styles.found}>
+        <span aria-hidden="true">■ </span>
+        {cell.version}
+      </span>
+      <br />
+      <code title={cell.evidence}>{cell.path}</code>
+    </>
   );
 }

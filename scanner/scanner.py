@@ -14,7 +14,7 @@ import json
 import re
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 MAX_EVIDENCE = 200
 MAX_IMAGE = 64 * 1024 * 1024
 MAX_FILES = 20000
@@ -27,7 +27,8 @@ DETECTORS = [
     ('dropbear',r'^dropbear',rb'(?:^|[\0_ ])(20\d\d\.\d\d)\0'),
     ('dnsmasq',r'^dnsmasq$',rb'(?:^|\0)(?:dnsmasq-)?(2\.\d\d)\0'),
     ('openssl',r'^libcrypto',rb'OpenSSL (\d\.\d\.\d+[a-z]?)'),
-    ('mbedtls',r'^libmbed',rb'(?i)mbed ?TLS (\d\.\d+\.\d+)'),
+    # mbedtls has no version text inside; its own build names the library after the release.
+    ('mbedtls',r'^libmbedtls\.so\.(\d+\.\d+\.\d+)$',None),
     ('zlib',r'^libz\.so',rb'(?:in|de)flate (\d\.\d\.\d+)'),
     ('ppp',r'^(pppd|rp-pppoe\.so)$',rb'(?:^|\0)(2\.\d\.\d+)\0'),
     ('iptables',r'^(xtables-.*|iptables)$',rb'(?:^|\0)(1\.\d\.\d+)\0'),
@@ -45,9 +46,20 @@ DETECTORS = [
     ('apk-tools',r'^(apk|libapk.*)$',rb'apk-tools (\d\.\d+\.\d+)'),
     ('bzip2',r'^libbz2',rb'(1\.0\.\d), '),
     ('jansson',r'^libjansson',rb'\0(2\.\d+(?:\.\d)?)\0'),
-    ('json-c',r'^libjson-c',rb'\0(0\.\d\d(?:\.\d)?)\0'),
-    ('libmnl',r'^libmnl',rb'\0(1\.0\.\d)\0'),
-    ('libnftnl',r'^libnftnl',rb'\0(1\.\d\.\d)\0'),
+    # json-c's version string can follow a code byte instead of a NUL; any non-text byte counts.
+    ('json-c',r'^libjson-c',rb'(?:^|[^\x21-\x7e])(0\.1\d(?:\.\d)?)\0'),
+    # libmnl and libnftnl removed in 0.3.0: their binaries carry no version text, and the numbers in
+    # their file names are library interface numbers, not release versions.
+    ('curl',r'^libcurl\.so',rb'libcurl/(\d+\.\d+\.\d+)'),
+    ('expat',r'^libexpat\.so',rb'expat_(\d+\.\d+\.\d+)'),
+    ('ncurses',r'^libncursesw?\.so',rb'ncurses (\d+\.\d+)\.\d{8}'),
+    ('lighttpd',r'^lighttpd$',rb'lighttpd/(\d+\.\d+\.\d+)'),
+    ('nginx',r'^nginx$',rb'nginx/(\d+\.\d+\.\d+)'),
+    ('libpcap',r'^libpcap\.so',rb'libpcap version (\d+\.\d+\.\d+)'),
+    ('pcre2',r'^libpcre2-8\.so',rb'\0(10\.\d\d) 20\d\d-\d\d-\d\d\0'),
+    ('openssh',r'^(sshd|sshd-session|ssh)$',rb'OpenSSH_(\d+\.\d+(?:p\d+)?)'),
+    ('strongswan',r'^charon$',rb'strongSwan (\d+\.\d+\.\d+)'),
+    ('util-linux',r'^libblkid\.so',rb'\0(2\.\d\d(?:\.\d+)?)\0\d\d-[A-Z][a-z]{2}-20\d\d\0'),
 ]
 
 
@@ -97,7 +109,11 @@ def identify(files):
             continue
         name = path.rsplit("/", 1)[-1]
         for component, file_pattern, version_pattern in DETECTORS:
-            if component in found or not re.match(file_pattern, name):
+            named = re.match(file_pattern, name)
+            if component in found or not named:
+                continue
+            if version_pattern is None:
+                found[component] = {"version": named[1], "path": path, "evidence": f"file name {name}"[:MAX_EVIDENCE]}
                 continue
             hit = re.search(version_pattern, b"\0" + body)
             if hit:

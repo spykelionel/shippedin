@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { installScanner, runScan, WHEEL } from "./boot";
 
 const root = join(__dirname, "..", "..", "..");
+const scannerVersion = readFileSync(join(root, "scanner", "scanner.py"), "utf8").match(/^VERSION = "([^"]+)"/m)![1];
 let py: PyodideAPI;
 
 beforeAll(async () => {
@@ -22,7 +23,7 @@ describe("scanner in Pyodide", () => {
   it("reports unsupported for random bytes instead of failing", () => {
     const report = runScan(py, new TextEncoder().encode("random bytes, not firmware"));
     expect(report.status).toBe("unsupported");
-    expect(report.scanner_version).toBe("0.2.0");
+    expect(report.scanner_version).toBe(scannerVersion);
   });
 
   it("reports unsupported for a truncated SquashFS header", () => {
