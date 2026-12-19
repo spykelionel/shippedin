@@ -16,22 +16,14 @@ def record(cve):
     return json.loads((HERE / "fixtures" / f"{cve}.json").read_text(encoding="utf-8"))
 
 
-# Same hand-checked cases as reference/test_scanner.py
-@pytest.mark.parametrize("cve, version, expected", [
-    ("CVE-2026-52910", "4.14.113", "in_range"),
-    ("CVE-2026-52910", "4.4.302", "out_of_range"),      # before the flaw was introduced
-    ("CVE-2026-52910", "6.12.93", "in_range"),          # last version before the fix
-    ("CVE-2026-52910", "6.12.94", "out_of_range"),      # first fixed version
-    ("CVE-2026-46300", "4.14.171", "in_range"),
-    ("CVE-2026-46300", "6.12.112", "out_of_range"),
-    ("CVE-2025-39964", "4.14.167", "in_range"),
-    ("CVE-2025-39682", "4.14.113", "out_of_range"),
-    ("CVE-2026-53266", "4.14.113", "out_of_range"),
-    ("CVE-2026-53266", "5.4.80", "in_range"),           # explicit affected range wins
-    ("CVE-2021-22555", "4.14.113", "cannot_tell"),      # record has no readable range
-])
-def test_match(cve, version, expected):
-    assert scanner.match(version, record(cve)) == expected
+# Same hand-checked cases as reference/test_scanner.py, plus later ones. Shared with src/lib/match.test.ts.
+CASES = json.loads((HERE / "fixtures" / "match_cases.json").read_text(encoding="utf-8"))["cases"]
+
+
+@pytest.mark.parametrize("case", CASES, ids=lambda c: f"{c.get('cve', 'inline')}-{c['version']}")
+def test_match(case):
+    blocks = record(case["cve"])["containers"]["cna"].get("affected", []) if "cve" in case else case["blocks"]
+    assert scanner.match_blocks(case["version"], blocks) == case["expected"], case.get("note")
 
 
 def synthetic(versions, default="unaffected"):
@@ -166,3 +158,27 @@ def test_evaluate_upstream_versions():
              "2023-09-08-e5ccbfc6-8": "2023"}
     for package_version, expected in cases.items():
         assert evaluate.upstream(package_version) == expected, package_version
+
+
+def test_unknown_default_with_no_matching_entry_cannot_tell():
+    # CVE-2022-0185 lists only "8.4" (a Red Hat release, not a kernel) with no default: never "outside".
+    rec = {"containers": {"cna": {"affected": [{"product": "kernel", "versions": [{"status": "affected", "version": "8.4"}]}]}}}
+    assert scanner.match("5.15.167", rec) == "cannot_tell"
+
+
+def test_unaffected_default_with_no_matching_entry_is_out_of_range():
+    rec = synthetic([{"version": "3.15", "lessThan": "6.8", "status": "affected", "versionType": "custom"}])
+    assert scanner.match("6.9.1", rec) == "out_of_range"
+    assert scanner.match("6.1.110", rec) == "in_range"
+
+
+def test_suffixes_sort_after_their_release_and_before_the_next():
+    key = scanner._key
+    assert key("9.6") < key("9.6p1") < key("9.6p2") < key("9.7")
+    assert key("1.1.1") < key("1.1.1v") < key("1.1.1w") < key("1.1.2")
+    assert key("5.10.259") > key("5.10.99")
+    assert key("2.6.19-rc1") == key("2.6.19")
+    block = [{"defaultStatus": "unaffected", "versions": [{"version": "8.5p1", "lessThan": "9.8p1", "status": "affected"}]}]
+    assert scanner.match_blocks("9.7p1", block) == "in_range"
+    assert scanner.match_blocks("9.8p1", block) == "out_of_range"
+    assert scanner.match_blocks("9.9", block) == "out_of_range"

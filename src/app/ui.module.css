@@ -161,7 +161,8 @@
 }
 
 .field input,
-.field select {
+.field select,
+.field textarea {
   min-height: 44px;
   padding: 0.4rem 0.6rem;
   border: 1px solid var(--muted);
@@ -172,7 +173,8 @@
 }
 
 .field input:focus-visible,
-.field select:focus-visible {
+.field select:focus-visible,
+.field textarea:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 1px;
 }
@@ -206,4 +208,64 @@
 
 .details {
   background: var(--panel);
+}
+
+/* Results: words and a shape mark always; the border style is extra, never the only signal */
+.result {
+  display: inline-block;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 0 0.35rem;
+  border-radius: 4px;
+}
+
+.in_range {
+  border: 2px solid currentColor;
+}
+
+.cannot_tell {
+  border: 2px dashed currentColor;
+}
+
+.outside_range,
+.not_seen {
+  border: 1px solid var(--line);
+}
+
+.answer {
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+}
+
+.big {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0.25rem 0;
+}
+
+.card {
+  border-top: 2px solid var(--line);
+  margin-top: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+.clock {
+  display: inline-block;
+  margin-right: 1rem;
+  white-space: nowrap;
+}
+
+.field textarea {
+  min-width: min(28rem, 80vw);
+}
+
+.clocks {
+  list-style: none;
+  padding-left: 0;
+}
+
+.clocks li {
+  margin: 0.4rem 0;
 }

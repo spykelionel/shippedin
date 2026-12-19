@@ -147,3 +147,123 @@ export async function saveScan(db: Db, releaseId: number, report: ScanReport, im
   });
   if (error) fail(error, "save the scan");
 }
+
+// Advisories the user enters by hand, for a component or a source the advisory file does not cover.
+export type ManualAdvisory = {
+  id: number;
+  title: string;
+  component: string;
+  range_start: string | null;
+  range_end: string | null;
+  fixed_in: string | null;
+  source_url: string | null;
+  received_on: string | null;
+  created_at: string;
+};
+export type ManualAdvisoryInput = Omit<ManualAdvisory, "id" | "created_at">;
+
+const MANUAL_COLUMNS = "id, title, component, range_start, range_end, fixed_in, source_url, received_on, created_at";
+
+export async function listManualAdvisories(db: Db): Promise<ManualAdvisory[]> {
+  const { data, error } = await db.from("manual_advisories").select(MANUAL_COLUMNS).order("created_at", { ascending: false });
+  if (error) fail(error, "load your advisories");
+  return (data ?? []) as ManualAdvisory[];
+}
+
+export async function createManualAdvisory(db: Db, input: ManualAdvisoryInput): Promise<ManualAdvisory> {
+  const { data, error } = await db.from("manual_advisories").insert(input).select(MANUAL_COLUMNS).single();
+  if (error) fail(error, "add the advisory");
+  return data as ManualAdvisory;
+}
+
+export async function updateManualAdvisory(db: Db, id: number, input: ManualAdvisoryInput): Promise<boolean> {
+  const { data, error } = await db.from("manual_advisories").update(input).eq("id", id).select("id");
+  if (error) fail(error, "save the advisory");
+  return (data ?? []).length === 1;
+}
+
+// Deletes the advisory with its decisions and incidents (cascade in the database).
+export async function deleteManualAdvisory(db: Db, id: number): Promise<boolean> {
+  const { data, error } = await db.from("manual_advisories").delete().eq("id", id).select("id");
+  if (error) fail(error, "delete the advisory");
+  return (data ?? []).length === 1;
+}
+
+// One advisory reference: a CVE from the advisory file or a manual advisory id.
+export type AdvisoryRef = { cve_id: string; manual_advisory_id?: never } | { manual_advisory_id: number; cve_id?: never };
+
+function refColumns(ref: AdvisoryRef) {
+  return ref.cve_id ? { cve_id: ref.cve_id, manual_advisory_id: null } : { cve_id: null, manual_advisory_id: ref.manual_advisory_id };
+}
+
+export type Decision = {
+  id: number;
+  release_id: number;
+  cve_id: string | null;
+  manual_advisory_id: number | null;
+  result: "in_range" | "outside_range" | "not_seen" | "cannot_tell";
+  decision: string;
+  reason: string;
+  decided_at: string;
+};
+export type DecisionInput = { release_id: number; result: Decision["result"]; decision: string; reason: string };
+
+const DECISION_COLUMNS = "id, release_id, cve_id, manual_advisory_id, result, decision, reason, decided_at";
+
+export async function listDecisions(db: Db): Promise<Decision[]> {
+  const { data, error } = await db.from("decisions").select(DECISION_COLUMNS).order("decided_at", { ascending: false });
+  if (error) fail(error, "load your decisions");
+  return (data ?? []) as Decision[];
+}
+
+// Decisions are a record: a new one is added each time, and the latest one counts.
+export async function recordDecision(db: Db, ref: AdvisoryRef, input: DecisionInput): Promise<Decision> {
+  const { data, error } = await db.from("decisions").insert({ ...refColumns(ref), ...input }).select(DECISION_COLUMNS).single();
+  if (error) fail(error, "record the decision");
+  return data as Decision;
+}
+
+export type Incident = {
+  id: number;
+  cve_id: string | null;
+  manual_advisory_id: number | null;
+  aware_at: string;
+  warning_sent_at: string | null;
+  notification_sent_at: string | null;
+  closed_at: string | null;
+  notes: string | null;
+  created_at: string;
+};
+export type IncidentUpdate = Partial<Pick<Incident, "aware_at" | "warning_sent_at" | "notification_sent_at" | "closed_at" | "notes">>;
+
+const INCIDENT_COLUMNS = "id, cve_id, manual_advisory_id, aware_at, warning_sent_at, notification_sent_at, closed_at, notes, created_at";
+
+export async function listIncidents(db: Db): Promise<Incident[]> {
+  const { data, error } = await db.from("incidents").select(INCIDENT_COLUMNS).order("aware_at", { ascending: false });
+  if (error) fail(error, "load your incidents");
+  return (data ?? []) as Incident[];
+}
+
+export async function getIncident(db: Db, id: number): Promise<Incident | null> {
+  const { data, error } = await db.from("incidents").select(INCIDENT_COLUMNS).eq("id", id).maybeSingle();
+  if (error) fail(error, "load the incident");
+  return (data as Incident | null) ?? null;
+}
+
+export async function startIncident(db: Db, ref: AdvisoryRef, aware_at: string): Promise<Incident> {
+  const { data, error } = await db.from("incidents").insert({ ...refColumns(ref), aware_at }).select(INCIDENT_COLUMNS).single();
+  if (error) fail(error, "start the incident");
+  return data as Incident;
+}
+
+export async function updateIncident(db: Db, id: number, input: IncidentUpdate): Promise<boolean> {
+  const { data, error } = await db.from("incidents").update(input).eq("id", id).select("id");
+  if (error) fail(error, "save the incident");
+  return (data ?? []).length === 1;
+}
+
+export async function deleteIncident(db: Db, id: number): Promise<boolean> {
+  const { data, error } = await db.from("incidents").delete().eq("id", id).select("id");
+  if (error) fail(error, "delete the incident");
+  return (data ?? []).length === 1;
+}

@@ -1,0 +1,73 @@
+# Refreshes data/advisories.json every day and publishes it on the "data" branch.
+# The app reads the file straight from that branch, so a refresh needs no deployment.
+# Free GitHub Actions minutes only. No AWS service is used.
+name: Refresh advisories
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: advisories
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the job code
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the builder
+        run: |
+          python -m pip install --quiet pytest
+          python -m pytest jobs -q
+
+      - name: Build the advisory file
+        run: python jobs/advisories/build.py --out "$RUNNER_TEMP/advisories.json"
+
+      - name: Refuse an empty or broken file
+        run: |
+          python - "$RUNNER_TEMP/advisories.json" <<'PY'
+          import json, sys
+          data = json.load(open(sys.argv[1], encoding="utf-8"))
+          count = len(data["advisories"])
+          print(f"{count} advisories, catalogue {data['sources']['kev']['catalog_version']}")
+          if data["schema"] != 1 or count == 0:
+              sys.exit("The file looks wrong. The data branch is left unchanged.")
+          PY
+
+      - name: Publish on the data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          dir="$RUNNER_TEMP/data-branch"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$remote" data >/dev/null; then
+            git clone --quiet --depth 1 --branch data "$remote" "$dir"
+          else
+            git init --quiet "$dir"
+            git -C "$dir" checkout --quiet --orphan data
+            git -C "$dir" remote add origin "$remote"
+          fi
+          mkdir -p "$dir/data"
+          cp "$RUNNER_TEMP/advisories.json" "$dir/data/advisories.json"
+          cd "$dir"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/advisories.json
+          git commit --quiet -m "Refresh advisories $(date -u +%Y-%m-%d)"
+          git push --quiet origin data

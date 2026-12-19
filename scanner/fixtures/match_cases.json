@@ -1,0 +1,42 @@
+{
+  "about": "Hand-checked matcher cases, read by scanner/test_scanner.py and src/lib/match.test.ts so both matchers give the same answers. A case names a fixture record (cve) or gives affected blocks inline.",
+  "cases": [
+    {"cve": "CVE-2026-52910", "version": "4.14.113", "expected": "in_range"},
+    {"cve": "CVE-2026-52910", "version": "4.4.302", "expected": "out_of_range", "note": "before the flaw was introduced"},
+    {"cve": "CVE-2026-52910", "version": "6.12.93", "expected": "in_range", "note": "last version before the fix"},
+    {"cve": "CVE-2026-52910", "version": "6.12.94", "expected": "out_of_range", "note": "first fixed version"},
+    {"cve": "CVE-2026-46300", "version": "4.14.171", "expected": "in_range"},
+    {"cve": "CVE-2026-46300", "version": "6.12.112", "expected": "out_of_range"},
+    {"cve": "CVE-2025-39964", "version": "4.14.167", "expected": "in_range"},
+    {"cve": "CVE-2025-39682", "version": "4.14.113", "expected": "out_of_range"},
+    {"cve": "CVE-2026-53266", "version": "4.14.113", "expected": "out_of_range"},
+    {"cve": "CVE-2026-53266", "version": "5.4.80", "expected": "in_range", "note": "explicit affected range wins"},
+    {"cve": "CVE-2021-22555", "version": "4.14.113", "expected": "cannot_tell", "note": "record has no readable range"},
+    {"note": "affected listed after unaffected still wins", "version": "5.4.80", "expected": "in_range",
+     "blocks": [{"defaultStatus": "unaffected", "versions": [
+       {"version": "5.4", "lessThanOrEqual": "5.4.*", "status": "unaffected", "versionType": "semver"},
+       {"version": "5.4.0", "lessThan": "5.4.90", "status": "affected", "versionType": "semver"}]}]},
+    {"note": "git ranges only", "version": "5.4.80", "expected": "cannot_tell",
+     "blocks": [{"defaultStatus": "unaffected", "versions": [
+       {"version": "abc123", "lessThan": "def456", "status": "affected", "versionType": "git"}]}]},
+    {"note": "a Red Hat release number with no default, never outside", "version": "5.15.167", "expected": "cannot_tell",
+     "blocks": [{"versions": [{"status": "affected", "version": "8.4"}]}]},
+    {"note": "unaffected default, version past the range", "version": "6.9.1", "expected": "out_of_range",
+     "blocks": [{"defaultStatus": "unaffected", "versions": [{"version": "3.15", "lessThan": "6.8", "status": "affected", "versionType": "custom"}]}]},
+    {"note": "unaffected default, version inside the range", "version": "6.1.110", "expected": "in_range",
+     "blocks": [{"defaultStatus": "unaffected", "versions": [{"version": "3.15", "lessThan": "6.8", "status": "affected", "versionType": "custom"}]}]},
+    {"note": "unreadable upper bound", "version": "5.4.80", "expected": "cannot_tell",
+     "blocks": [{"defaultStatus": "unaffected", "versions": [{"version": "2.6.19", "lessThan": "unspecified", "status": "affected"}]}]},
+    {"note": "branch wildcard", "version": "5.10.300", "expected": "out_of_range",
+     "blocks": [{"defaultStatus": "affected", "versions": [{"version": "5.10.259", "lessThanOrEqual": "5.10.*", "status": "unaffected", "versionType": "semver"}]}]},
+    {"note": "branch wildcard, other branch keeps the default", "version": "5.15.1", "expected": "in_range",
+     "blocks": [{"defaultStatus": "affected", "versions": [{"version": "5.10.259", "lessThanOrEqual": "5.10.*", "status": "unaffected", "versionType": "semver"}]}]},
+    {"note": "OpenSSH suffix inside the range", "version": "9.7p1", "expected": "in_range",
+     "blocks": [{"defaultStatus": "unaffected", "versions": [{"version": "8.5p1", "lessThan": "9.8p1", "status": "affected"}]}]},
+    {"note": "OpenSSH first fixed release", "version": "9.8p1", "expected": "out_of_range",
+     "blocks": [{"defaultStatus": "unaffected", "versions": [{"version": "8.5p1", "lessThan": "9.8p1", "status": "affected"}]}]},
+    {"note": "OpenSSL letter release", "version": "1.1.1v", "expected": "in_range",
+     "blocks": [{"defaultStatus": "unaffected", "versions": [{"version": "1.1.1", "lessThan": "1.1.1w", "status": "affected"}]}]},
+    {"note": "no blocks at all", "version": "1.0", "expected": "cannot_tell", "blocks": []}
+  ]
+}

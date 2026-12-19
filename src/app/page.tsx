@@ -12,6 +12,9 @@ export default function Home() {
         <Link href="/scan">Scan a firmware image</Link>. Your firmware stays on this device.
       </p>
       <p>
+        <Link href="/dashboard">Dashboard: which shipped versions are in range</Link>
+      </p>
+      <p>
         <Link href="/products">Your products and shipped versions</Link>
       </p>
       <p>

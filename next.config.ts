@@ -7,9 +7,17 @@ const isDev = process.env.NODE_ENV === "development";
 const backendUrl = process.env.AMPLIFY_BACKEND_URL ?? "";
 const publishableKey = process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY ?? "";
 
-// The browser talks to our own origin and this app's backend (sign-in and data) only.
-function backendOrigins(): string[] {
-  return backendUrl ? [new URL(backendUrl).origin] : [];
+// The advisory file the scheduled GitHub Actions job publishes on the data branch. A path such as
+// /advisories.local.json serves a local copy from public/ instead, for testing.
+const advisoriesUrl =
+  process.env.SHIPPEDIN_ADVISORIES_URL ?? "https://raw.githubusercontent.com/spykelionel/shippedin/data/data/advisories.json";
+
+// The browser talks to our own origin, this app's backend (sign-in and data) and the host of the
+// advisory file only.
+function connectOrigins(): string[] {
+  const origins = backendUrl ? [new URL(backendUrl).origin] : [];
+  if (/^https:\/\//.test(advisoriesUrl)) origins.push(new URL(advisoriesUrl).origin);
+  return origins;
 }
 
 // Scripts from our own origin only. 'unsafe-inline' is needed for the inline scripts the App Router
@@ -22,7 +30,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self'",
-  ["connect-src 'self'", ...backendOrigins()].join(" "),
+  ["connect-src 'self'", ...connectOrigins()].join(" "),
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -35,6 +43,7 @@ const nextConfig: NextConfig = {
   env: {
     AMPLIFY_BACKEND_URL: backendUrl,
     AMPLIFY_BACKEND_PUBLISHABLE_KEY: publishableKey,
+    SHIPPEDIN_ADVISORIES_URL: advisoriesUrl,
   },
   partialPrefetching: true,
   async headers() {

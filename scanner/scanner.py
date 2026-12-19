@@ -135,8 +135,21 @@ def scan(data):
 
 
 def _key(version):
-    parts = (version.split("-")[0].split(".") + ["0", "0", "0"])[:3]
-    return tuple(int("".join(c for c in p if c.isdigit()) or 0) for p in parts)
+    """Sort key: three numbers, then a suffix rank, so 9.6 < 9.6p1 < 9.7 and 1.1.1 < 1.1.1w.
+
+    Text after "-" (a package revision or "rc1") is ignored. A suffix that is not one letter or pN
+    ranks as none.
+    """
+    numbers, suffix = [], 0
+    for part in version.split("-")[0].split(".")[:3]:
+        digits, tail = re.match(r"(\d*)(.*)", part).groups()
+        numbers.append(int(digits or 0))
+        if tail:
+            mark = re.fullmatch(r"p(\d+)|([a-z])", tail)
+            if mark:
+                suffix = int(mark.group(1)) if mark.group(1) else ord(mark.group(2)) - 96
+            break
+    return tuple((numbers + [0, 0, 0])[:3]) + (suffix,)
 
 
 def _inside(version, entry):
@@ -158,10 +171,15 @@ def _inside(version, entry):
     return value == low
 
 
-def match(version, record):
-    """Compare one version with a CVE record: in_range, out_of_range or cannot_tell."""
+def match_blocks(version, blocks):
+    """Compare one version with affected blocks: in_range, out_of_range or cannot_tell.
+
+    Each block is {"defaultStatus", "versions": [...]}, as in a CVE record. A version no entry covers
+    takes the block's default status, and a default of "unknown" (or none) gives cannot_tell: an
+    unreadable or silent range never counts as out of range.
+    """
     readable = affected = unsure = False
-    for block in record["containers"]["cna"].get("affected", []):
+    for block in blocks:
         entries = [e for e in block.get("versions", []) if e.get("versionType") != "git"]
         if not entries:
             continue
@@ -176,11 +194,19 @@ def match(version, record):
                     status = "affected"
                     break
                 status = status or entry["status"]
-        if (status or block.get("defaultStatus", "unknown")) == "affected":
+        status = status or block.get("defaultStatus", "unknown")
+        if status == "affected":
             affected = True
+        elif status != "unaffected":
+            unsure = True
     if affected:
         return "in_range"
     return "cannot_tell" if unsure or not readable else "out_of_range"
+
+
+def match(version, record):
+    """Compare one version with a CVE record's CNA affected blocks."""
+    return match_blocks(version, record["containers"]["cna"].get("affected", []))
 
 
 def main(argv):

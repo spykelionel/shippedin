@@ -28,3 +28,6 @@ npm-debug.log*
 # Runtime files copied by scripts/sync-runtime.mjs at dev and build time
 /public/pyodide/
 /public/scanner/
+
+# A local advisory file for testing the dashboard
+/public/advisories.local.json
