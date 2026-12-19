@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ScanPanel } from "./scan-panel";
-import styles from "./scan.module.css";
+import styles from "../ui.module.css";
 
 export const metadata: Metadata = {
   title: "Scan a firmware image - ShippedIn",

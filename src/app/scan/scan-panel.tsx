@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { checkImageSize, coverageText, formatBytes, STAGE_TEXT } from "@/lib/scan/format";
 import type { ImageFacts, ScanReport, Stage, WorkerMessage } from "@/lib/scan/types";
-import styles from "./scan.module.css";
+import styles from "../ui.module.css";
+import { SaveScan } from "./save-scan";
 
 type Runtime = "loading" | "ready" | "failed";
 type Outcome = { report: ScanReport; image: ImageFacts; scanMs: number };
@@ -150,6 +151,9 @@ function Results({ outcome }: { outcome: Outcome }) {
       ) : (
         <>
           <p className={styles.coverage}>{coverageText(report)}</p>
+          <Suspense fallback={null}>
+            <SaveScan report={report} image={image} />
+          </Suspense>
           <div className={styles.tableWrap}>
             <table className={styles.table}>
               <caption>Found components, with the file and text that prove each version</caption>
