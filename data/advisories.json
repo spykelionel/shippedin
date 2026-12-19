@@ -1,0 +1,1889 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-19T15:52:29Z",
+ "sources": {
+  "kev": {
+   "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+   "catalog_version": "2026.12.18",
+   "date_released": "2026-12-18T19:46:51.5617Z"
+  },
+  "cve": "https://github.com/CVEProject/cvelistV5"
+ },
+ "components": [
+  "linux kernel",
+  "openssh",
+  "openssl"
+ ],
+ "advisories": [
+  {
+   "cve_id": "CVE-2026-52910",
+   "component": "linux kernel",
+   "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+   "description": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
+   "date_added": "2026-12-09",
+   "due_date": "2026-12-12",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2026-52910",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "affected",
+     "versions": [
+      {
+       "version": "4.5",
+       "status": "affected"
+      },
+      {
+       "version": "0",
+       "lessThan": "4.5",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.10.259",
+       "lessThanOrEqual": "5.10.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.15.210",
+       "lessThanOrEqual": "5.15.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.1.176",
+       "lessThanOrEqual": "6.1.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.6.143",
+       "lessThanOrEqual": "6.6.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.12.94",
+       "lessThanOrEqual": "6.12.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.18.36",
+       "lessThanOrEqual": "6.18.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "7.0.13",
+       "lessThanOrEqual": "7.0.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "7.1",
+       "lessThanOrEqual": "*",
+       "status": "unaffected",
+       "versionType": "original_commit_for_fix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2026-123158",
+   "component": "openssh",
+   "name": "OpenBSD OpenSSH Unexpected Status Code or Return Value Vulnerability",
+   "description": "OpenBSD OpenSSH on Linux contains an unexpected status code or return value vulnerability that could allow for authentication bypass.",
+   "date_added": "2026-11-09",
+   "due_date": "2026-11-12",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2026-123158",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "unaffected",
+     "versions": [
+      {
+       "version": "0",
+       "lessThan": "10.6p2",
+       "status": "affected",
+       "versionType": "custom"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2026-46300",
+   "component": "linux kernel",
+   "name": "Linux Kernel Missing Initialization of a Variable Vulnerability",
+   "description": "Linux Kernel contains a missing initialization of a variable vulnerability that could allow for unintended modification of page-cache-backed data via failure to preserve the shared-fragment marker during socket buffer coalescing, causing ESP input processing to decrypt shared fragments in place. This vulnerability can be chained with CVE-2026-109618 and CVE-2026-109619 to implant PHP webshells and run commands as root.",
+   "date_added": "2026-10-28",
+   "due_date": "2026-10-31",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2026-46300",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "affected",
+     "versions": [
+      {
+       "version": "3.9",
+       "status": "affected"
+      },
+      {
+       "version": "0",
+       "lessThan": "3.9",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.10.257",
+       "lessThanOrEqual": "5.10.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.15.208",
+       "lessThanOrEqual": "5.15.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.1.174",
+       "lessThanOrEqual": "6.1.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.6.141",
+       "lessThanOrEqual": "6.6.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.12.91",
+       "lessThanOrEqual": "6.12.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.18.33",
+       "lessThanOrEqual": "6.18.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "7.0.10",
+       "lessThanOrEqual": "7.0.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "7.1",
+       "lessThanOrEqual": "*",
+       "status": "unaffected",
+       "versionType": "original_commit_for_fix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2026-53266",
+   "component": "linux kernel",
+   "name": "Linux Kernel Out-of-Bounds Write Vulnerability",
+   "description": "Linux Kernel contains an out-of-bounds write vulnerability in the ebtables SNAT target which allows an ARP sender hardware address rewrite to write directly into a nonlinear socket-buffer fragment backed by a splice-imported file page. The impacted product(s) could be end-of-life (EoL) and/or end-of-service (EoS). Users are advised to discontinue use and/or transition to a supported version.",
+   "date_added": "2026-09-18",
+   "due_date": "2026-09-21",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2026-53266",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "unaffected",
+     "versions": [
+      {
+       "version": "5.4.73",
+       "lessThan": "5.5",
+       "status": "affected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.8.17",
+       "lessThan": "5.9",
+       "status": "affected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.9.2",
+       "lessThan": "5.10",
+       "status": "affected",
+       "versionType": "semver"
+      }
+     ]
+    },
+    {
+     "defaultStatus": "affected",
+     "versions": [
+      {
+       "version": "5.10",
+       "status": "affected"
+      },
+      {
+       "version": "0",
+       "lessThan": "5.10",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.10.259",
+       "lessThanOrEqual": "5.10.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.15.210",
+       "lessThanOrEqual": "5.15.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.1.176",
+       "lessThanOrEqual": "6.1.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.6.143",
+       "lessThanOrEqual": "6.6.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.12.94",
+       "lessThanOrEqual": "6.12.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.18.36",
+       "lessThanOrEqual": "6.18.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "7.0.13",
+       "lessThanOrEqual": "7.0.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "7.1",
+       "lessThanOrEqual": "*",
+       "status": "unaffected",
+       "versionType": "original_commit_for_fix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2025-39964",
+   "component": "linux kernel",
+   "name": "Linux Kernel Race Condition Vulnerability",
+   "description": "Linux Kernel contains a race condition vulnerability which allows concurrent writes to the same AF_ALG socket causing data to be unpredictably interleaved and creating inconsistencies in the socket's internal state.",
+   "date_added": "2026-09-18",
+   "due_date": "2026-09-21",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2025-39964",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "affected",
+     "versions": [
+      {
+       "version": "2.6.38",
+       "status": "affected"
+      },
+      {
+       "version": "0",
+       "lessThan": "2.6.38",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.10.245",
+       "lessThanOrEqual": "5.10.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.15.194",
+       "lessThanOrEqual": "5.15.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.1.154",
+       "lessThanOrEqual": "6.1.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.6.108",
+       "lessThanOrEqual": "6.6.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.12.49",
+       "lessThanOrEqual": "6.12.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.16.9",
+       "lessThanOrEqual": "6.16.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.17",
+       "lessThanOrEqual": "*",
+       "status": "unaffected",
+       "versionType": "original_commit_for_fix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2025-39682",
+   "component": "linux kernel",
+   "name": "Linux Kernel Improper Check for Unusual or Exceptional Conditions Vulnerability",
+   "description": "Linux Kernel contains an improper check for unusual or exceptional conditions vulnerability in the TLS receive path which allows a zero-length record retrieved from the rx_list to bypass the intended recvmsg() record-type handling, potentially causing subsequent TLS records to be processed using incorrect zero-copy and queuing assumptions. The impacted product(s) could be end-of-life (EoL) and/or end-of-service (EoS). Users are advised to discontinue use and/or transition to a supported version.",
+   "date_added": "2026-09-18",
+   "due_date": "2026-09-21",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2025-39682",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "affected",
+     "versions": [
+      {
+       "version": "6.0",
+       "status": "affected"
+      },
+      {
+       "version": "0",
+       "lessThan": "6.0",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.1.149",
+       "lessThanOrEqual": "6.1.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.6.103",
+       "lessThanOrEqual": "6.6.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.12.44",
+       "lessThanOrEqual": "6.12.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.16.4",
+       "lessThanOrEqual": "6.16.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.17",
+       "lessThanOrEqual": "*",
+       "status": "unaffected",
+       "versionType": "original_commit_for_fix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2026-53362",
+   "component": "linux kernel",
+   "name": "Linux Kernel Unspecified Vulnerability",
+   "description": "Linux Kernel contains an unspecified vulnerability that can allow for privilege escalation via IPv6 networking subsystem. This vulnerability can impact multiple products, including but not limited to Suse, Red Hat, and other products using Linux.",
+   "date_added": "2026-08-27",
+   "due_date": "2026-08-30",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2026-53362",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "affected",
+     "versions": [
+      {
+       "version": "6.0",
+       "status": "affected"
+      },
+      {
+       "version": "0",
+       "lessThan": "6.0",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.1.177",
+       "lessThanOrEqual": "6.1.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.6.144",
+       "lessThanOrEqual": "6.6.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.12.95",
+       "lessThanOrEqual": "6.12.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.18.38",
+       "lessThanOrEqual": "6.18.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "7.1.3",
+       "lessThanOrEqual": "7.1.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "7.2",
+       "lessThanOrEqual": "*",
+       "status": "unaffected",
+       "versionType": "original_commit_for_fix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2022-0995",
+   "component": "linux kernel",
+   "name": "Linux Kernel Out-of-Bounds Write Vulnerability",
+   "description": "Linux Kernel contains an out-of-bounds memory write vulnerability which could allow a local user to gain privileged access or cause a denial of service on the system.",
+   "date_added": "2026-08-26",
+   "due_date": "2026-08-29",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2022-0995",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2022-0492",
+   "component": "linux kernel",
+   "name": "Linux Kernel Improper Authentication Vulnerability",
+   "description": "Linux Kernel contains an improper authentication vulnerability which could allow for privilege escalation via the cgroups v1 release_agent feature.",
+   "date_added": "2026-06-02",
+   "due_date": "2026-06-05",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2022-0492",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2026-31431",
+   "component": "linux kernel",
+   "name": "Linux Kernel Incorrect Resource Transfer Between Spheres Vulnerability",
+   "description": "Linux Kernel contains an incorrect resource transfer between spheres vulnerability that could allow for privilege escalation.",
+   "date_added": "2026-05-01",
+   "due_date": "2026-05-15",
+   "known_ransomware": "Unknown",
+   "required_action": "\"Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2026-31431",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "affected",
+     "versions": [
+      {
+       "version": "4.14",
+       "status": "affected"
+      },
+      {
+       "version": "0",
+       "lessThan": "4.14",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.10.254",
+       "lessThanOrEqual": "5.10.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.15.204",
+       "lessThanOrEqual": "5.15.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.1.170",
+       "lessThanOrEqual": "6.1.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.6.137",
+       "lessThanOrEqual": "6.6.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.12.85",
+       "lessThanOrEqual": "6.12.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.18.22",
+       "lessThanOrEqual": "6.18.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.19.12",
+       "lessThanOrEqual": "6.19.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "7.0",
+       "lessThanOrEqual": "*",
+       "status": "unaffected",
+       "versionType": "original_commit_for_fix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2018-14634",
+   "component": "linux kernel",
+   "name": "Linux Kernel Integer Overflow Vulnerability",
+   "description": "Linux Kernel contains an integer overflow vulnerability in the create_elf_tables() function which could allow an unprivileged local user with access to SUID (or otherwise privileged) binary to escalate their privileges on the system.",
+   "date_added": "2026-01-26",
+   "due_date": "2026-02-16",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2018-14634",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2021-22555",
+   "component": "linux kernel",
+   "name": "Linux Kernel Heap Out-of-Bounds Write Vulnerability",
+   "description": "Linux Kernel contains a heap out-of-bounds write vulnerability that could allow an attacker to gain privileges or cause a DoS (via heap memory corruption) through user name space.",
+   "date_added": "2025-10-06",
+   "due_date": "2025-10-27",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2021-22555",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2025-38352",
+   "component": "linux kernel",
+   "name": "Linux Kernel Time-of-Check Time-of-Use (TOCTOU) Race Condition Vulnerability",
+   "description": "Linux kernel contains a time-of-check time-of-use (TOCTOU) race condition vulnerability that has a high impact on confidentiality, integrity, and availability.",
+   "date_added": "2025-09-04",
+   "due_date": "2025-09-25",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2025-38352",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "affected",
+     "versions": [
+      {
+       "version": "2.6.36",
+       "status": "affected"
+      },
+      {
+       "version": "0",
+       "lessThan": "2.6.36",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.4.295",
+       "lessThanOrEqual": "5.4.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.10.239",
+       "lessThanOrEqual": "5.10.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.15.186",
+       "lessThanOrEqual": "5.15.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.1.142",
+       "lessThanOrEqual": "6.1.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.6.94",
+       "lessThanOrEqual": "6.6.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.12.34",
+       "lessThanOrEqual": "6.12.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.15.3",
+       "lessThanOrEqual": "6.15.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.16",
+       "lessThanOrEqual": "*",
+       "status": "unaffected",
+       "versionType": "original_commit_for_fix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2023-0386",
+   "component": "linux kernel",
+   "name": "Linux Kernel Improper Ownership Management Vulnerability",
+   "description": "Linux Kernel contains an improper ownership management vulnerability, where unauthorized access to the execution of the setuid file with capabilities was found in the Linux kernel’s OverlayFS subsystem in how a user copies a capable file from a nosuid mount into another mount. This uid mapping bug allows a local user to escalate their privileges on the system.",
+   "date_added": "2025-06-17",
+   "due_date": "2025-07-08",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2023-0386",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2024-53197",
+   "component": "linux kernel",
+   "name": "Linux Kernel Out-of-Bounds Access Vulnerability",
+   "description": "Linux Kernel contains an out-of-bounds access vulnerability in the USB-audio driver that allows an attacker with physical access to the system to use a malicious USB device to potentially manipulate system memory, escalate privileges, or execute arbitrary code.",
+   "date_added": "2025-04-09",
+   "due_date": "2025-04-30",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2024-53197",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "affected",
+     "versions": [
+      {
+       "version": "2.6.12",
+       "status": "affected"
+      },
+      {
+       "version": "0",
+       "lessThan": "2.6.12",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "4.19.325",
+       "lessThanOrEqual": "4.19.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.4.287",
+       "lessThanOrEqual": "5.4.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.10.231",
+       "lessThanOrEqual": "5.10.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.15.174",
+       "lessThanOrEqual": "5.15.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.1.120",
+       "lessThanOrEqual": "6.1.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.6.64",
+       "lessThanOrEqual": "6.6.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.11.11",
+       "lessThanOrEqual": "6.11.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.12.2",
+       "lessThanOrEqual": "6.12.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.13",
+       "lessThanOrEqual": "*",
+       "status": "unaffected",
+       "versionType": "original_commit_for_fix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2024-53150",
+   "component": "linux kernel",
+   "name": "Linux Kernel Out-of-Bounds Read Vulnerability",
+   "description": "Linux Kernel contains an out-of-bounds read vulnerability in the USB-audio driver that allows a local, privileged attacker to obtain potentially sensitive information.",
+   "date_added": "2025-04-09",
+   "due_date": "2025-04-30",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2024-53150",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "unaffected",
+     "versions": [
+      {
+       "version": "4.19.84",
+       "lessThan": "4.20",
+       "status": "affected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.3.11",
+       "lessThan": "5.4",
+       "status": "affected",
+       "versionType": "semver"
+      }
+     ]
+    },
+    {
+     "defaultStatus": "affected",
+     "versions": [
+      {
+       "version": "5.4",
+       "status": "affected"
+      },
+      {
+       "version": "0",
+       "lessThan": "5.4",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.4.287",
+       "lessThanOrEqual": "5.4.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.10.231",
+       "lessThanOrEqual": "5.10.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.15.174",
+       "lessThanOrEqual": "5.15.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.1.120",
+       "lessThanOrEqual": "6.1.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.6.64",
+       "lessThanOrEqual": "6.6.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.11.11",
+       "lessThanOrEqual": "6.11.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.12.2",
+       "lessThanOrEqual": "6.12.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.13",
+       "lessThanOrEqual": "*",
+       "status": "unaffected",
+       "versionType": "original_commit_for_fix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2024-50302",
+   "component": "linux kernel",
+   "name": "Linux Kernel Use of Uninitialized Resource Vulnerability",
+   "description": "The Linux kernel contains a use of uninitialized resource vulnerability that allows an attacker to leak kernel memory via a specially crafted HID report.",
+   "date_added": "2025-03-04",
+   "due_date": "2025-03-25",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2024-50302",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "unaffected",
+     "versions": [
+      {
+       "version": "3.10.16",
+       "lessThan": "3.11",
+       "status": "affected",
+       "versionType": "semver"
+      },
+      {
+       "version": "3.11.5",
+       "lessThan": "3.12",
+       "status": "affected",
+       "versionType": "semver"
+      }
+     ]
+    },
+    {
+     "defaultStatus": "affected",
+     "versions": [
+      {
+       "version": "3.12",
+       "status": "affected"
+      },
+      {
+       "version": "0",
+       "lessThan": "3.12",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "4.19.324",
+       "lessThanOrEqual": "4.19.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.4.286",
+       "lessThanOrEqual": "5.4.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.10.230",
+       "lessThanOrEqual": "5.10.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.15.172",
+       "lessThanOrEqual": "5.15.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.1.117",
+       "lessThanOrEqual": "6.1.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.6.61",
+       "lessThanOrEqual": "6.6.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.11.8",
+       "lessThanOrEqual": "6.11.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.12",
+       "lessThanOrEqual": "*",
+       "status": "unaffected",
+       "versionType": "original_commit_for_fix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2024-53104",
+   "component": "linux kernel",
+   "name": "Linux Kernel Out-of-Bounds Write Vulnerability",
+   "description": "Linux kernel contains an out-of-bounds write vulnerability in the uvc_parse_streaming component of the USB Video Class (UVC) driver that could allow for physical escalation of privilege.",
+   "date_added": "2025-02-05",
+   "due_date": "2025-02-26",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2024-53104",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "affected",
+     "versions": [
+      {
+       "version": "2.6.26",
+       "status": "affected"
+      },
+      {
+       "version": "0",
+       "lessThan": "2.6.26",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "4.19.324",
+       "lessThanOrEqual": "4.19.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.4.286",
+       "lessThanOrEqual": "5.4.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.10.230",
+       "lessThanOrEqual": "5.10.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.15.172",
+       "lessThanOrEqual": "5.15.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.1.117",
+       "lessThanOrEqual": "6.1.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.6.61",
+       "lessThanOrEqual": "6.6.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.11.8",
+       "lessThanOrEqual": "6.11.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.12.1",
+       "lessThanOrEqual": "6.12.*",
+       "status": "unaffected",
+       "versionType": "semver"
+      },
+      {
+       "version": "6.13",
+       "lessThanOrEqual": "*",
+       "status": "unaffected",
+       "versionType": "original_commit_for_fix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2017-1000253",
+   "component": "linux kernel",
+   "name": "Linux Kernel PIE Stack Buffer Corruption Vulnerability",
+   "description": "Linux kernel contains a position-independent executable (PIE) stack buffer corruption vulnerability in load_elf_ binary() that allows a local attacker to escalate privileges.",
+   "date_added": "2024-09-09",
+   "due_date": "2024-09-30",
+   "known_ransomware": "Known",
+   "required_action": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2017-1000253",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "unknown",
+     "versions": [
+      {
+       "version": "2.6.25",
+       "lessThan": "3.2.70",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.3",
+       "lessThan": "3.4.109",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.5",
+       "lessThan": "3.10.77",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.11",
+       "lessThan": "3.12.43",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.13",
+       "lessThan": "3.14.41",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.15",
+       "lessThan": "3.16.35",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.17",
+       "lessThan": "3.18.14",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.19",
+       "lessThan": "3.19.7",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "1.0",
+       "lessThan": "4.0.2",
+       "status": "affected",
+       "versionType": "custom"
+      }
+     ]
+    },
+    {
+     "defaultStatus": "unknown",
+     "versions": [
+      {
+       "version": "2.6.25",
+       "lessThan": "3.2.70",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.3",
+       "lessThan": "3.4.109",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.5",
+       "lessThan": "3.10.77",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.11",
+       "lessThan": "3.12.43",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.13",
+       "lessThan": "3.14.41",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.15",
+       "lessThan": "3.16.35",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.17",
+       "lessThan": "3.18.14",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.19",
+       "lessThan": "3.19.7",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "1.0",
+       "lessThan": "4.0.2",
+       "status": "affected",
+       "versionType": "custom"
+      }
+     ]
+    },
+    {
+     "defaultStatus": "unknown",
+     "versions": [
+      {
+       "version": "2.6.25",
+       "lessThan": "3.2.70",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.3",
+       "lessThan": "3.4.109",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.5",
+       "lessThan": "3.10.77",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.11",
+       "lessThan": "3.12.43",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.13",
+       "lessThan": "3.14.41",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.15",
+       "lessThan": "3.16.35",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.17",
+       "lessThan": "3.18.14",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.19",
+       "lessThan": "3.19.7",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "1.0",
+       "lessThan": "4.0.2",
+       "status": "affected",
+       "versionType": "custom"
+      }
+     ]
+    },
+    {
+     "defaultStatus": "unknown",
+     "versions": [
+      {
+       "version": "2.6.25",
+       "lessThan": "3.2.70",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.3",
+       "lessThan": "3.4.109",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.5",
+       "lessThan": "3.10.77",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.11",
+       "lessThan": "3.12.43",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.13",
+       "lessThan": "3.14.41",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.15",
+       "lessThan": "3.16.35",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.17",
+       "lessThan": "3.18.14",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.19",
+       "lessThan": "3.19.7",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "1.0",
+       "lessThan": "4.0.2",
+       "status": "affected",
+       "versionType": "custom"
+      }
+     ]
+    },
+    {
+     "defaultStatus": "unknown",
+     "versions": [
+      {
+       "version": "2.6.25",
+       "lessThan": "3.2.70",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.3",
+       "lessThan": "3.4.109",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.5",
+       "lessThan": "3.10.77",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.11",
+       "lessThan": "3.12.43",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.13",
+       "lessThan": "3.14.41",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.15",
+       "lessThan": "3.16.35",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.17",
+       "lessThan": "3.18.14",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.19",
+       "lessThan": "3.19.7",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "1.0",
+       "lessThan": "4.0.2",
+       "status": "affected",
+       "versionType": "custom"
+      }
+     ]
+    },
+    {
+     "defaultStatus": "unknown",
+     "versions": [
+      {
+       "version": "2.6.25",
+       "lessThan": "3.2.70",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.3",
+       "lessThan": "3.4.109",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.5",
+       "lessThan": "3.10.77",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.11",
+       "lessThan": "3.12.43",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.13",
+       "lessThan": "3.14.41",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.15",
+       "lessThan": "3.16.35",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.17",
+       "lessThan": "3.18.14",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.19",
+       "lessThan": "3.19.7",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "1.0",
+       "lessThan": "4.0.2",
+       "status": "affected",
+       "versionType": "custom"
+      }
+     ]
+    },
+    {
+     "defaultStatus": "unknown",
+     "versions": [
+      {
+       "version": "2.6.25",
+       "lessThan": "3.2.70",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.3",
+       "lessThan": "3.4.109",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.5",
+       "lessThan": "3.10.77",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.11",
+       "lessThan": "3.12.43",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.13",
+       "lessThan": "3.14.41",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.15",
+       "lessThan": "3.16.35",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.17",
+       "lessThan": "3.18.14",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.19",
+       "lessThan": "3.19.7",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "1.0",
+       "lessThan": "4.0.2",
+       "status": "affected",
+       "versionType": "custom"
+      }
+     ]
+    },
+    {
+     "defaultStatus": "unknown",
+     "versions": [
+      {
+       "version": "2.6.25",
+       "lessThan": "3.2.70",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.3",
+       "lessThan": "3.4.109",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.5",
+       "lessThan": "3.10.77",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.11",
+       "lessThan": "3.12.43",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.13",
+       "lessThan": "3.14.41",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.15",
+       "lessThan": "3.16.35",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.17",
+       "lessThan": "3.18.14",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.19",
+       "lessThan": "3.19.7",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "1.0",
+       "lessThan": "4.0.2",
+       "status": "affected",
+       "versionType": "custom"
+      }
+     ]
+    },
+    {
+     "defaultStatus": "unknown",
+     "versions": [
+      {
+       "version": "2.6.25",
+       "lessThan": "3.2.70",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.3",
+       "lessThan": "3.4.109",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.5",
+       "lessThan": "3.10.77",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.11",
+       "lessThan": "3.12.43",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.13",
+       "lessThan": "3.14.41",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.15",
+       "lessThan": "3.16.35",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.17",
+       "lessThan": "3.18.14",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "3.19",
+       "lessThan": "3.19.7",
+       "status": "affected",
+       "versionType": "custom"
+      },
+      {
+       "version": "1.0",
+       "lessThan": "4.0.2",
+       "status": "affected",
+       "versionType": "custom"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2022-0185",
+   "component": "linux kernel",
+   "name": "Linux Kernel Heap-Based Buffer Overflow Vulnerability",
+   "description": "Linux kernel contains a heap-based buffer overflow vulnerability in the legacy_parse_param function in the Filesystem Context functionality. This allows an attacker to open a filesystem that does not support the Filesystem Context API and ultimately escalate privileges.",
+   "date_added": "2024-08-21",
+   "due_date": "2024-09-11",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply updates per vendor instructions or discontinue use of the product if updates are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2022-0185",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "unknown",
+     "versions": [
+      {
+       "version": "8.4",
+       "status": "affected"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2022-2586",
+   "component": "linux kernel",
+   "name": "Linux Kernel Use-After-Free Vulnerability",
+   "description": "Linux Kernel contains a use-after-free vulnerability in the nft_object, allowing local attackers to escalate privileges.",
+   "date_added": "2024-06-26",
+   "due_date": "2024-07-17",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply updates per vendor instructions or discontinue use of the product if updates are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2022-2586",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "unaffected",
+     "versions": [
+      {
+       "version": "3.16",
+       "lessThan": "4.14.316",
+       "status": "affected",
+       "versionType": "semver"
+      },
+      {
+       "version": "4.15",
+       "lessThan": "4.19.256",
+       "status": "affected",
+       "versionType": "semver"
+      },
+      {
+       "version": "4.20",
+       "lessThan": "5.4.211",
+       "status": "affected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.5",
+       "lessThan": "5.10.137",
+       "status": "affected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.11",
+       "lessThan": "5.15.61",
+       "status": "affected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.16",
+       "lessThan": "5.18.18",
+       "status": "affected",
+       "versionType": "semver"
+      },
+      {
+       "version": "5.19",
+       "lessThan": "5.19.2",
+       "status": "affected",
+       "versionType": "semver"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2024-1086",
+   "component": "linux kernel",
+   "name": "Linux Kernel Use-After-Free Vulnerability",
+   "description": "Linux kernel contains a use-after-free vulnerability in the netfilter: nf_tables component that allows an attacker to achieve local privilege escalation.",
+   "date_added": "2024-05-30",
+   "due_date": "2024-06-20",
+   "known_ransomware": "Known",
+   "required_action": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2024-1086",
+   "record_status": "ok",
+   "affected": [
+    {
+     "defaultStatus": "unaffected",
+     "versions": [
+      {
+       "version": "3.15",
+       "lessThan": "6.8",
+       "status": "affected",
+       "versionType": "custom"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cve_id": "CVE-2014-0196",
+   "component": "linux kernel",
+   "name": "Linux Kernel Race Condition Vulnerability",
+   "description": "Linux Kernel contains a race condition vulnerability within the n_tty_write function that allows local users to cause a denial-of-service (DoS) or gain privileges via read and write operations with long strings.",
+   "date_added": "2023-05-12",
+   "due_date": "2023-06-02",
+   "known_ransomware": "Unknown",
+   "required_action": "The impacted product is end-of-life and should be disconnected if still in use.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2014-0196",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2010-3904",
+   "component": "linux kernel",
+   "name": "Linux Kernel Improper Input Validation Vulnerability",
+   "description": "Linux Kernel contains an improper input validation vulnerability in the Reliable Datagram Sockets (RDS) protocol implementation that allows local users to gain privileges via crafted use of the sendmsg and recvmsg system calls.",
+   "date_added": "2023-05-12",
+   "due_date": "2023-06-02",
+   "known_ransomware": "Unknown",
+   "required_action": "The impacted product is end-of-life and should be disconnected if still in use.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2010-3904",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2023-0266",
+   "component": "linux kernel",
+   "name": "Linux Kernel Use-After-Free Vulnerability",
+   "description": "Linux kernel contains a use-after-free vulnerability that allows for privilege escalation to gain ring0 access from the system user.",
+   "date_added": "2023-03-30",
+   "due_date": "2023-04-20",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply updates per vendor instructions.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2023-0266",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2021-3493",
+   "component": "linux kernel",
+   "name": "Linux Kernel Privilege Escalation Vulnerability",
+   "description": "The overlayfs stacking file system in Linux kernel does not properly validate the application of file capabilities against user namespaces, which could lead to privilege escalation.",
+   "date_added": "2022-10-20",
+   "due_date": "2022-11-10",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply updates per vendor instructions.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2021-3493",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2013-6282",
+   "component": "linux kernel",
+   "name": "Linux Kernel Improper Input Validation Vulnerability",
+   "description": "The get_user and put_user API functions of the Linux kernel fail to validate the target address when being used on ARM v6k/v7 platforms. This allows an application to read and write kernel memory which could lead to privilege escalation.",
+   "date_added": "2022-09-15",
+   "due_date": "2022-10-06",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply updates per vendor instructions.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2013-6282",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2013-2596",
+   "component": "linux kernel",
+   "name": "Linux Kernel Integer Overflow Vulnerability",
+   "description": "Linux kernel fb_mmap function in drivers/video/fbmem.c contains an integer overflow vulnerability that allows for privilege escalation.",
+   "date_added": "2022-09-15",
+   "due_date": "2022-10-06",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply updates per vendor instructions.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2013-2596",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2013-2094",
+   "component": "linux kernel",
+   "name": "Linux Kernel Privilege Escalation Vulnerability",
+   "description": "Linux kernel fails to check all 64 bits of attr.config passed by user space, resulting to out-of-bounds access of the perf_swevent_enabled array in sw_perf_event_destroy(). Explotation allows for privilege escalation.",
+   "date_added": "2022-09-15",
+   "due_date": "2022-10-06",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply updates per vendor instructions.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2013-2094",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2014-3153",
+   "component": "linux kernel",
+   "name": "Linux Kernel Privilege Escalation Vulnerability",
+   "description": "The futex_requeue function in kernel/futex.c in Linux kernel does not ensure that calls have two different futex addresses, which allows local users to gain privileges.",
+   "date_added": "2022-05-25",
+   "due_date": "2022-06-15",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply updates per vendor instructions.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2014-3153",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2014-0160",
+   "component": "openssl",
+   "name": "OpenSSL Information Disclosure Vulnerability",
+   "description": "The TLS and DTLS implementations in OpenSSL do not properly handle Heartbeat Extension packets, which allows remote attackers to obtain sensitive information.",
+   "date_added": "2022-05-04",
+   "due_date": "2022-05-25",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply updates per vendor instructions.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2014-0160",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2022-0847",
+   "component": "linux kernel",
+   "name": "Linux Kernel Privilege Escalation Vulnerability",
+   "description": "Linux kernel contains an improper initialization vulnerability where an unprivileged local user could escalate their privileges on the system. This vulnerability has the moniker of \"Dirty Pipe.\"",
+   "date_added": "2022-04-25",
+   "due_date": "2022-05-16",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply updates per vendor instructions.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2022-0847",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2021-22600",
+   "component": "linux kernel",
+   "name": "Linux Kernel Privilege Escalation Vulnerability",
+   "description": "Linux Kernel contains a flaw in the packet socket (AF_PACKET) implementation which could lead to incorrectly freeing memory. A local user could exploit this for denial-of-service (DoS) or possibly for privilege escalation.",
+   "date_added": "2022-04-11",
+   "due_date": "2022-05-02",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply updates per vendor instructions.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2021-22600",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2016-5195",
+   "component": "linux kernel",
+   "name": "Linux Kernel Race Condition Vulnerability",
+   "description": "Race condition in mm/gup.c in the Linux kernel allows local users to escalate privileges.",
+   "date_added": "2022-03-03",
+   "due_date": "2022-03-24",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply updates per vendor instructions.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2016-5195",
+   "record_status": "ok",
+   "affected": []
+  },
+  {
+   "cve_id": "CVE-2019-13272",
+   "component": "linux kernel",
+   "name": "Linux Kernel Improper Privilege Management Vulnerability",
+   "description": "Kernel/ptrace.c in Linux kernel mishandles contains an improper privilege management vulnerability that allows local users to obtain root access.",
+   "date_added": "2021-12-10",
+   "due_date": "2022-06-10",
+   "known_ransomware": "Unknown",
+   "required_action": "Apply updates per vendor instructions.",
+   "cve_url": "https://www.cve.org/CVERecord?id=CVE-2019-13272",
+   "record_status": "ok",
+   "affected": []
+  }
+ ]
+}
