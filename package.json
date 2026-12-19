@@ -10,30 +10,23 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "node scripts/sync-runtime.mjs && next typegen && tsc --noEmit && tsc --noEmit -p amplify",
+    "typecheck": "node scripts/sync-runtime.mjs && next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:scanner": "python -m pytest scanner -q"
   },
   "dependencies": {
-    "@aws-amplify/ui-react": "^6.15.8",
-    "aws-amplify": "^6.22.3",
+    "@aws-amplifygen3/backend-client-js": "^1.0.0",
     "next": "16.5.3",
     "pyodide": "314.0.8",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@aws-amplify/backend": "^1.25.1",
-    "@aws-amplify/backend-cli": "^1.10.1",
     "@types/node": "^22.20.8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "aws-cdk-lib": "^2.279.0",
-    "constructs": "^10.8.1",
-    "esbuild": "^0.28.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
-    "tsx": "^4.23.16",
     "typescript": "^5",
     "vite": "8.4.4",
     "vitest": "5.1.2"

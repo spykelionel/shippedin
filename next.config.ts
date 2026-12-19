@@ -1,20 +1,15 @@
-import { existsSync, readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 
-// The browser talks to Cognito (sign-in) and AppSync (data) only. Their endpoints come from
-// amplify_outputs.json, so connect-src lists exactly this backend and nothing else.
+// Amplify Gen 3 sets these on every deployment of an app with a backend, and
+// `aws amplifygen3 local run` sets them for the dev server. Both are safe in browser code.
+const backendUrl = process.env.AMPLIFY_BACKEND_URL ?? "";
+const publishableKey = process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY ?? "";
+
+// The browser talks to our own origin and this app's backend (sign-in and data) only.
 function backendOrigins(): string[] {
-  if (!existsSync("amplify_outputs.json")) return [];
-  const outputs = JSON.parse(readFileSync("amplify_outputs.json", "utf8"));
-  const origins: string[] = [];
-  const region = outputs.auth?.aws_region;
-  if (region) {
-    origins.push(`https://cognito-idp.${region}.amazonaws.com`, `https://cognito-identity.${region}.amazonaws.com`);
-  }
-  if (outputs.data?.url) origins.push(new URL(outputs.data.url).origin);
-  return origins;
+  return backendUrl ? [new URL(backendUrl).origin] : [];
 }
 
 // Scripts from our own origin only. 'unsafe-inline' is needed for the inline scripts the App Router
@@ -37,6 +32,10 @@ const csp = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  env: {
+    AMPLIFY_BACKEND_URL: backendUrl,
+    AMPLIFY_BACKEND_PUBLISHABLE_KEY: publishableKey,
+  },
   partialPrefetching: true,
   async headers() {
     return [

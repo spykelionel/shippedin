@@ -21,8 +21,8 @@ next-env.d.ts
 *.pem
 npm-debug.log*
 
-# Amplify Gen 2 (generated per sandbox or branch)
-amplify_outputs.json
+# Amplify Gen 3 (local stack state and adapter build output)
+amplify.local.json
 .amplify/
 
 # Runtime files copied by scripts/sync-runtime.mjs at dev and build time

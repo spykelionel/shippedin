@@ -1,0 +1,19 @@
+// Amplify Gen 3 app config. Environment variables and secrets never go here.
+{
+  "name": "shippedin",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "auth": {
+      "appName": "ShippedIn",
+      "emailAndPassword": { "enabled": true, "minPasswordLength": 12 }
+    }
+  },
+  "env": {
+    "preview": {},
+    "production": {}
+  }
+}
