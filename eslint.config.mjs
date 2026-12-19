@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Copied or generated, not our code:
+    "public/pyodide/**",
+    ".amplify/**",
   ]),
 ]);
 

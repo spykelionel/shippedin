@@ -11,6 +11,9 @@ export default function Home() {
       <p>
         <Link href="/scan">Scan a firmware image</Link>. Your firmware stays on this device.
       </p>
+      <p>
+        <Link href="/account">Sign in or create an account</Link>
+      </p>
     </main>
   );
 }
