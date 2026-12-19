@@ -1,0 +1,33 @@
+{
+  "name": "shippedin",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "sync-runtime": "node scripts/sync-runtime.mjs",
+    "predev": "node scripts/sync-runtime.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/sync-runtime.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:scanner": "python -m pytest scanner -q"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "pyodide": "314.0.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "typescript": "^5",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}
