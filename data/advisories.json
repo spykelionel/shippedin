@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T12:25:25Z",
+ "generated_at": "2026-12-24T12:34:12Z",
  "sources": {
   "kev": {
    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-   "catalog_version": "2026.12.22",
-   "date_released": "2026-12-22T17:44:22.387Z"
+   "catalog_version": "2026.12.23",
+   "date_released": "2026-12-23T17:48:01.4745Z"
   },
   "cve": "https://github.com/CVEProject/cvelistV5"
  },
@@ -204,95 +204,8 @@
    "known_ransomware": "Unknown",
    "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
    "cve_url": "https://www.cve.org/CVERecord?id=CVE-2026-53266",
-   "record_status": "ok",
-   "affected": [
-    {
-     "defaultStatus": "unaffected",
-     "versions": [
-      {
-       "version": "5.4.73",
-       "lessThan": "5.5",
-       "status": "affected",
-       "versionType": "semver"
-      },
-      {
-       "version": "5.8.17",
-       "lessThan": "5.9",
-       "status": "affected",
-       "versionType": "semver"
-      },
-      {
-       "version": "5.9.2",
-       "lessThan": "5.10",
-       "status": "affected",
-       "versionType": "semver"
-      }
-     ]
-    },
-    {
-     "defaultStatus": "affected",
-     "versions": [
-      {
-       "version": "5.10",
-       "status": "affected"
-      },
-      {
-       "version": "0",
-       "lessThan": "5.10",
-       "status": "unaffected",
-       "versionType": "semver"
-      },
-      {
-       "version": "5.10.259",
-       "lessThanOrEqual": "5.10.*",
-       "status": "unaffected",
-       "versionType": "semver"
-      },
-      {
-       "version": "5.15.210",
-       "lessThanOrEqual": "5.15.*",
-       "status": "unaffected",
-       "versionType": "semver"
-      },
-      {
-       "version": "6.1.176",
-       "lessThanOrEqual": "6.1.*",
-       "status": "unaffected",
-       "versionType": "semver"
-      },
-      {
-       "version": "6.6.143",
-       "lessThanOrEqual": "6.6.*",
-       "status": "unaffected",
-       "versionType": "semver"
-      },
-      {
-       "version": "6.12.94",
-       "lessThanOrEqual": "6.12.*",
-       "status": "unaffected",
-       "versionType": "semver"
-      },
-      {
-       "version": "6.18.36",
-       "lessThanOrEqual": "6.18.*",
-       "status": "unaffected",
-       "versionType": "semver"
-      },
-      {
-       "version": "7.0.13",
-       "lessThanOrEqual": "7.0.*",
-       "status": "unaffected",
-       "versionType": "semver"
-      },
-      {
-       "version": "7.1",
-       "lessThanOrEqual": "*",
-       "status": "unaffected",
-       "versionType": "original_commit_for_fix"
-      }
-     ]
-    }
-   ]
+   "record_status": "record_unavailable",
+   "affected": []
   },
   {
    "cve_id": "CVE-2025-39964",
@@ -512,7 +425,7 @@
    "known_ransomware": "Unknown",
    "required_action": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
    "cve_url": "https://www.cve.org/CVERecord?id=CVE-2022-0492",
-   "record_status": "ok",
+   "record_status": "record_unavailable",
    "affected": []
   },
   {
@@ -1701,20 +1614,8 @@
    "known_ransomware": "Known",
    "required_action": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
    "cve_url": "https://www.cve.org/CVERecord?id=CVE-2024-1086",
-   "record_status": "ok",
-   "affected": [
-    {
-     "defaultStatus": "unaffected",
-     "versions": [
-      {
-       "version": "3.15",
-       "lessThan": "6.8",
-       "status": "affected",
-       "versionType": "custom"
-      }
-     ]
-    }
-   ]
+   "record_status": "record_unavailable",
+   "affected": []
   },
   {
    "cve_id": "CVE-2014-0196",
@@ -1739,7 +1640,7 @@
    "known_ransomware": "Unknown",
    "required_action": "The impacted product is end-of-life and should be disconnected if still in use.",
    "cve_url": "https://www.cve.org/CVERecord?id=CVE-2010-3904",
-   "record_status": "ok",
+   "record_status": "record_unavailable",
    "affected": []
   },
   {
@@ -1752,7 +1653,7 @@
    "known_ransomware": "Unknown",
    "required_action": "Apply updates per vendor instructions.",
    "cve_url": "https://www.cve.org/CVERecord?id=CVE-2023-0266",
-   "record_status": "ok",
+   "record_status": "record_unavailable",
    "affected": []
   },
   {
