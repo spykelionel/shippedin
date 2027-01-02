@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2027-01-01T13:44:40Z",
+ "generated_at": "2027-01-02T12:21:25Z",
  "sources": {
   "kev": {
    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
